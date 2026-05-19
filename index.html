@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blogger Auto Publisher — Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   AUTOPUB PRO  —  AI NEURAL INTERFACE
+   Clean · Luminous · Futuristic
+═══════════════════════════════════════════════ */
+:root {
+  /* main area — clean light */
+  --bg:       #f2f0fe;
+  --bg2:      #ffffff;
+  --bg3:      #f7f5ff;
+  --bg4:      #ede9fe;
+  /* sidebar — deep space */
+  --sb:       #0a0918;
+  --sb2:      #0f0e26;
+  --sb3:      #16153a;
+  /* borders */
+  --border:   rgba(109,40,217,0.10);
+  --border2:  rgba(109,40,217,0.24);
+  /* brand */
+  --accent:   #7c3aed;
+  --accent2:  #0ea5e9;
+  --accent3:  #f59e0b;
+  /* status */
+  --danger:   #ef4444;
+  --warn:     #f59e0b;
+  --success:  #059669;
+  /* text on light */
+  --text:     #1e1b4b;
+  --text2:    #6b7280;
+  --text3:    #9ca3af;
+  /* fonts & shape */
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --radius:  12px;
+  --radius2: 18px;
+  /* shadows */
+  --sh1: 0 1px 4px rgba(109,40,217,0.05),0 6px 20px rgba(109,40,217,0.07);
+  --sh2: 0 2px 8px rgba(109,40,217,0.07),0 16px 48px rgba(109,40,217,0.10);
+  --sh3: 0 4px 20px rgba(109,40,217,0.11),0 32px 80px rgba(109,40,217,0.13);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 6% 0%,  rgba(124,58,237,0.09) 0%, transparent 46%),
+    radial-gradient(ellipse at 94% 100%,rgba(14,165,233,0.06) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 55%, rgba(124,58,237,0.025) 0%, transparent 60%);
+  color:var(--text);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.18);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgba(124,58,237,0.32)}
+
+/* ════════════ LAYOUT ════════════ */
+.shell{display:flex;min-height:100vh}
+
+.sidebar{
+  width:240px;flex-shrink:0;
+  background:linear-gradient(175deg,#0e0c26 0%,#09091a 60%,#0b0919 100%);
+  border-right:1px solid rgba(124,58,237,0.18);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;
+  overflow:hidden;
+}
+
+.main{
+  flex:1;overflow-y:auto;
+  padding:40px 44px;
+  max-width:920px;
+}
+
+/* ════════════ SIDEBAR ════════════ */
+.sidebar-logo{
+  padding:26px 22px 22px;
+  border-bottom:1px solid rgba(124,58,237,0.14);
+  position:relative;
+}
+.sidebar-logo::after{
+  content:'';
+  position:absolute;bottom:-1px;left:22px;right:22px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(124,58,237,0.55),rgba(14,165,233,0.3),transparent);
+}
+.logo-mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.38),rgba(14,165,233,0.22));
+  border:1px solid rgba(124,58,237,0.55);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 0 22px rgba(124,58,237,0.32),inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.logo-name{
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  background:linear-gradient(135deg,#d8b4fe 0%,#93c5fd 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:0.07em;
+}
+.logo-ver{font-size:10px;color:rgba(124,58,237,0.38);font-family:var(--mono)}
+
+.sidebar-nav{padding:14px 0;flex:1;overflow-y:auto}
+.nav-section{
+  padding:10px 22px 5px;
+  font-size:10px;font-family:var(--mono);
+  color:rgba(124,58,237,0.32);letter-spacing:0.14em;text-transform:uppercase;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 22px;cursor:pointer;font-size:13px;
+  color:rgba(248,250,252,0.42);
+  border-left:2px solid transparent;
+  transition:all 0.15s;user-select:none;
+}
+.nav-item:hover{color:rgba(248,250,252,0.82);background:rgba(124,58,237,0.09)}
+.nav-item.active{
+  color:#e9d5ff;
+  background:linear-gradient(90deg,rgba(124,58,237,0.24) 0%,rgba(14,165,233,0.07) 100%);
+  border-left-color:#a78bfa;
+}
+.nav-item.active .nav-icon{opacity:1;filter:drop-shadow(0 0 5px rgba(167,139,250,0.75))}
+.nav-icon{width:16px;height:16px;opacity:0.42;flex-shrink:0;transition:opacity 0.15s}
+
+/* ── sidebar footer / accounts ── */
+.sidebar-footer{
+  border-top:1px solid rgba(124,58,237,0.14);
+  padding:14px 14px 16px;
+  overflow-y:auto;max-height:295px;
+}
+.accounts-header{
+  font-size:10px;font-family:var(--mono);
+  color:rgba(124,58,237,0.35);letter-spacing:0.14em;
+  text-transform:uppercase;margin-bottom:8px;padding:0 2px;
+}
+.accounts-list{margin-bottom:8px}
+.account-pill{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:11px;cursor:pointer;
+  margin-bottom:5px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(124,58,237,0.13);
+  transition:all 0.15s;
+}
+.account-pill:hover{border-color:rgba(124,58,237,0.32);background:rgba(124,58,237,0.09)}
+.account-pill.active-acc{
+  border-color:rgba(124,58,237,0.55);
+  background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(14,165,233,0.07));
+}
+.account-avatar{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0;
+}
+.account-name-text{
+  font-size:11px;font-weight:500;flex:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:rgba(248,250,252,0.48);
+}
+.account-pill.active-acc .account-name-text{color:rgba(248,250,252,0.92)}
+.account-blog-ct{font-size:10px;color:rgba(248,250,252,0.22);font-family:var(--mono)}
+.account-x{
+  opacity:0;font-size:13px;color:#f87171;
+  cursor:pointer;padding:2px 5px;border-radius:4px;
+  transition:opacity 0.15s;flex-shrink:0;line-height:1;
+}
+.account-pill:hover .account-x{opacity:1}
+.account-x:hover{background:rgba(248,113,113,0.15)}
+.add-acc-btn{
+  display:flex;align-items:center;gap:7px;width:100%;
+  padding:9px 10px;border-radius:11px;font-size:12px;
+  color:rgba(248,250,252,0.28);background:transparent;
+  border:1px dashed rgba(124,58,237,0.22);
+  cursor:pointer;transition:all 0.15s;font-family:var(--sans);
+}
+.add-acc-btn:hover{color:#c4b5fd;border-color:rgba(124,58,237,0.55);background:rgba(124,58,237,0.09)}
+
+/* ════════════ PANELS ════════════ */
+.panel{display:none}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.panel.active{animation:fadeIn 0.22s ease}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.pulsing{animation:pulse 1.5s ease infinite}
+
+/* ════════════ PAGE HEADER ════════════ */
+.page-header{margin-bottom:32px}
+.page-title{
+  font-size:26px;font-weight:700;letter-spacing:-0.02em;
+  background:linear-gradient(135deg,#1e1b4b 0%,#5b21b6 45%,#1d4ed8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:5px;
+}
+.page-sub{font-size:13px;color:var(--text2)}
+
+/* ════════════ CARDS ════════════ */
+.card{
+  background:#ffffff;
+  border:1px solid rgba(109,40,217,0.09);
+  border-radius:var(--radius2);
+  padding:26px;
+  margin-bottom:16px;
+  box-shadow:var(--sh1);
+  transition:box-shadow 0.25s,border-color 0.25s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent 0%,rgba(124,58,237,0.38) 30%,rgba(14,165,233,0.28) 70%,transparent 100%);
+  pointer-events:none;
+}
+.card:hover{box-shadow:var(--sh2);border-color:rgba(109,40,217,0.16)}
+.card-title{
+  font-size:11px;font-family:var(--mono);font-weight:600;
+  color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:18px;display:flex;align-items:center;gap:8px;
+}
+.card-title::before{
+  content:'';width:3px;height:14px;
+  background:linear-gradient(180deg,#7c3aed,#0ea5e9);
+  border-radius:3px;display:inline-block;
+  box-shadow:0 0 8px rgba(124,58,237,0.45);
+}
+
+/* ════════════ FORMS ════════════ */
+.field{margin-bottom:16px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+label{
+  display:block;font-size:11px;font-family:var(--mono);font-weight:600;
+  color:var(--text2);letter-spacing:0.06em;margin-bottom:6px;text-transform:uppercase;
+}
+input[type=text],input[type=url],input[type=password],textarea,select{
+  width:100%;
+  background:var(--bg3);
+  border:1.5px solid rgba(109,40,217,0.12);
+  border-radius:var(--radius);
+  color:var(--text);font-family:var(--sans);font-size:13px;
+  padding:10px 14px;outline:none;
+  transition:border-color 0.15s,box-shadow 0.15s,background 0.15s;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(124,58,237,0.10);
+  background:#ffffff;
+}
+select{cursor:pointer}
+select option,select optgroup{background:#ffffff;color:var(--text);font-style:normal}
+textarea{resize:vertical;line-height:1.7;min-height:80px}
+input[type=password]{font-family:var(--mono);letter-spacing:0.1em}
+
+/* ════════════ BUTTONS ════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 18px;border-radius:var(--radius);
+  font-size:13px;font-weight:500;font-family:var(--sans);
+  cursor:pointer;border:none;transition:all 0.15s;white-space:nowrap;
+}
+.btn:disabled{opacity:0.42;cursor:not-allowed;pointer-events:none}
+.btn-primary{
+  background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);
+  color:#fff;font-weight:600;
+  box-shadow:0 4px 16px rgba(124,58,237,0.38);
+}
+.btn-primary:hover{box-shadow:0 6px 26px rgba(124,58,237,0.55);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 2px 8px rgba(124,58,237,0.28)}
+.btn-green{
+  background:linear-gradient(135deg,#059669 0%,#0d9488 100%);
+  color:#fff;font-weight:600;
+  box-shadow:0 4px 16px rgba(5,150,105,0.32);
+}
+.btn-green:hover{box-shadow:0 6px 26px rgba(5,150,105,0.48);transform:translateY(-1px)}
+.btn-ghost{
+  background:#ffffff;color:var(--text);
+  border:1.5px solid rgba(109,40,217,0.18);
+  box-shadow:0 1px 4px rgba(109,40,217,0.06);
+}
+.btn-ghost:hover{border-color:var(--accent);background:var(--bg4);color:var(--accent)}
+.btn-danger{background:rgba(239,68,68,0.07);color:var(--danger);border:1.5px solid rgba(239,68,68,0.22)}
+.btn-danger:hover{background:rgba(239,68,68,0.14)}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ════════════ STEP INDICATOR ════════════ */
+.step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(14,165,233,0.08));
+  border:1.5px solid rgba(124,58,237,0.42);
+  color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 0 12px rgba(124,58,237,0.14);
+}
+.step-row{display:flex;gap:14px;align-items:flex-start}
+.step-content{flex:1}
+
+/* ════════════ TOASTS ════════════ */
+.toast{
+  display:none;padding:11px 14px;border-radius:var(--radius);
+  font-size:12px;margin-top:10px;font-family:var(--mono);
+  border-left:3px solid transparent;line-height:1.5;
+}
+.toast.show{display:block}
+.toast.loading{background:rgba(124,58,237,0.06);border-color:var(--accent);color:var(--accent)}
+.toast.success{background:rgba(5,150,105,0.07);border-color:var(--success);color:var(--success)}
+.toast.error{background:rgba(239,68,68,0.06);border-color:var(--danger);color:var(--danger)}
+.toast.warn{background:rgba(245,158,11,0.07);border-color:var(--warn);color:#92400e}
+
+/* ════════════ THUMBNAIL ════════════ */
+.thumb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.thumb-wrap{
+  background:var(--bg3);
+  border:1.5px solid rgba(109,40,217,0.1);
+  border-radius:var(--radius);overflow:hidden;
+}
+.thumb-label{
+  padding:8px 12px;font-size:10px;font-family:var(--mono);
+  color:var(--text2);letter-spacing:0.05em;
+  border-bottom:1px solid rgba(109,40,217,0.08);
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(124,58,237,0.03);
+}
+canvas{width:100%;height:auto;display:block}
+
+/* ════════════ THEME DOTS ════════════ */
+.theme-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.theme-dot{
+  width:24px;height:24px;border-radius:50%;
+  cursor:pointer;border:2px solid transparent;
+  transition:transform 0.15s,border-color 0.15s,box-shadow 0.15s;
+}
+.theme-dot:hover{transform:scale(1.18)}
+.theme-dot.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,0.2)}
+
+/* ════════════ HISTORY ════════════ */
+.history-item{
+  padding:13px;
+  border-bottom:1px solid rgba(109,40,217,0.07);
+  display:flex;gap:12px;align-items:flex-start;
+  transition:background 0.1s;
+}
+.history-item:hover{background:rgba(124,58,237,0.025)}
+.history-item:last-child{border-bottom:none}
+.history-title{
+  font-size:13px;font-weight:500;margin-bottom:3px;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:480px;
+}
+.history-meta{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.badge{
+  font-size:10px;padding:3px 9px;border-radius:20px;
+  font-family:var(--mono);white-space:nowrap;flex-shrink:0;border:1px solid transparent;
+}
+.badge-pub{background:rgba(5,150,105,0.09);color:var(--success);border-color:rgba(5,150,105,0.2)}
+.badge-draft{background:rgba(245,158,11,0.09);color:#92400e;border-color:rgba(245,158,11,0.2)}
+
+/* ════════════ STATS ════════════ */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat-card{
+  background:#ffffff;border:1px solid rgba(109,40,217,0.09);
+  border-radius:var(--radius);padding:20px;text-align:center;
+  box-shadow:var(--sh1);transition:box-shadow 0.2s;
+}
+.stat-card:hover{box-shadow:var(--sh2)}
+.stat-val{font-size:30px;font-weight:700;font-family:var(--mono);margin-bottom:4px}
+.stat-lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:0.06em}
+
+/* ════════════ SETTINGS ════════════ */
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid rgba(109,40,217,0.07);
+}
+.setting-row:last-child{border-bottom:none}
+.setting-info .setting-name{font-size:13px;font-weight:500;color:var(--text)}
+.setting-info .setting-desc{font-size:11px;color:var(--text2);margin-top:2px}
+.toggle{position:relative;width:42px;height:24px;flex-shrink:0;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{
+  position:absolute;inset:0;
+  background:rgba(109,40,217,0.08);
+  border:1.5px solid rgba(109,40,217,0.2);
+  border-radius:24px;transition:0.2s;
+}
+.toggle input:checked ~ .toggle-track{background:rgba(124,58,237,0.18);border-color:var(--accent)}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--text3);transition:0.2s;
+  box-shadow:0 1px 3px rgba(0,0,0,0.12);
+}
+.toggle input:checked ~ .toggle-thumb{left:22px;background:var(--accent)}
+
+/* ════════════ SPINNER ════════════ */
+.spin{
+  display:inline-block;width:13px;height:13px;
+  border:2px solid rgba(124,58,237,0.15);
+  border-top-color:currentColor;border-radius:50%;
+  animation:spin 0.65s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ════════════ MISC ════════════ */
+.divider{height:1px;background:rgba(109,40,217,0.08);margin:22px 0}
+.output-box{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;font-size:12px;line-height:1.7;
+  max-height:260px;overflow-y:auto;white-space:pre-wrap;display:none;
+  color:var(--text2);font-family:var(--mono);
+}
+.output-box.show{display:block}
+.content-editor-wrap{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-top:8px;
+}
+.notice{
+  background:rgba(124,58,237,0.05);border:1px solid rgba(124,58,237,0.14);
+  border-radius:var(--radius);padding:12px 15px;
+  font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:16px;
+}
+.notice strong{color:var(--accent)}
+.notice a{color:var(--accent);text-decoration:none}
+.notice a:hover{text-decoration:underline}
+
+/* ════════════ URL FIELD ════════════ */
+.url-wrap{position:relative}
+.url-wrap input{padding-right:108px}
+.url-actions{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px}
+.url-actions .btn-sm{padding:5px 10px;font-size:11px}
+
+/* ════════════ PROGRESS ════════════ */
+.progress-wrap{height:3px;background:rgba(124,58,237,0.1);border-radius:3px;margin-top:8px;overflow:hidden;display:none}
+.progress-wrap.show{display:block}
+.progress-bar{height:100%;background:linear-gradient(90deg,#7c3aed,#0ea5e9,#059669);border-radius:3px;width:0;transition:width 0.4s}
+
+/* ════════════ PREVIEW ════════════ */
+.preview-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.3}
+.preview-meta{font-size:11px;font-family:var(--mono);color:var(--text3);margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap}
+.preview-body{font-size:13px;line-height:1.8;color:var(--text2);max-height:240px;overflow-y:auto;border-top:1px solid var(--border);padding-top:12px;white-space:pre-wrap}
+
+/* ════════════ FACEBOOK POLICY ════════════ */
+.fb-score-wrap{display:flex;align-items:center;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.fb-score-ring{position:relative;width:88px;height:88px;flex-shrink:0}
+.fb-score-ring svg{display:block}
+.fb-score-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:20px;font-weight:700}
+.fb-score-lbl{font-size:10px;text-align:center;margin-top:2px;font-family:var(--mono);letter-spacing:0.04em;color:var(--text2)}
+.fb-summary{flex:1;min-width:200px}
+.fb-summary-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.fb-summary-sub{font-size:12px;color:var(--text2);margin-bottom:8px}
+.fb-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-bottom:16px}
+.fb-cat{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;
+  font-size:12px;background:var(--bg3);
+  border:1px solid rgba(109,40,217,0.09);transition:all 0.15s;
+}
+.fb-cat:hover{border-color:rgba(109,40,217,0.2);background:#fff}
+.fb-cat-icon{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.fb-cat-icon.pass{background:var(--success);box-shadow:0 0 6px rgba(5,150,105,0.4)}
+.fb-cat-icon.warn{background:var(--warn);box-shadow:0 0 6px rgba(245,158,11,0.4)}
+.fb-cat-icon.fail{background:var(--danger);box-shadow:0 0 6px rgba(239,68,68,0.4)}
+.fb-flagged-wrap{margin-bottom:14px}
+.fb-section-lbl{font-size:10px;font-family:var(--mono);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;color:var(--text2)}
+.fb-flag-tags{display:flex;flex-wrap:wrap;gap:6px}
+.fb-flag-tag{padding:3px 10px;border-radius:12px;font-size:11px;font-family:var(--mono);background:rgba(239,68,68,0.07);color:var(--danger);border:1px solid rgba(239,68,68,0.2)}
+.fb-warn-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#92400e;margin-bottom:6px;line-height:1.5}
+.fb-sug-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text2);margin-bottom:6px;line-height:1.5}
+.fb-og-row{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:10px;font-size:12px;margin-top:10px;border:1px solid rgba(109,40,217,0.1);background:var(--bg3)}
+.fb-og-row .og-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.fb-check-inline{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+
+/* ── Auto-save indicator ── */
+.autosave-bar{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 10px;border-radius:8px;
+  font-size:11px;color:rgba(255,255,255,0.5);
+  background:rgba(16,185,129,0.08);
+  border:1px solid rgba(16,185,129,0.18);
+  margin-bottom:8px;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.4s ease;
+}
+.autosave-bar.show{opacity:1}
+.autosave-dot{width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0;box-shadow:0 0 6px rgba(16,185,129,0.7)}
+.autosave-time{margin-left:auto;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.28);white-space:nowrap}
+.draft-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:6px;font-size:11px;
+  background:rgba(124,58,237,0.08);color:var(--accent);
+  border:1px solid rgba(124,58,237,0.18);
+  font-family:var(--mono);letter-spacing:0.02em;
+}
+.draft-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.clear-data-section{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <div class="logo-name">AUTO·PUB</div>
+        <div class="logo-ver">v2.0 PRO</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">Workflow</div>
+    <div class="nav-item active" onclick="showPanel('publish',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Publish
+    </div>
+    <div class="nav-item" onclick="showPanel('thumbnail',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Thumbnails
+    </div>
+    <div class="nav-section">Manage</div>
+    <div class="nav-item" onclick="showPanel('history',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      History
+    </div>
+    <div class="nav-item" onclick="showPanel('settings',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </div>
+    <div class="nav-section">Help</div>
+    <div class="nav-item" onclick="showPanel('setup',this)">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Setup Guide
+    </div>
+  </nav>
+
+  <div class="sidebar-footer" id="sidebar-footer">
+    <div class="accounts-header">Google Accounts</div>
+    <div class="accounts-list" id="accounts-list">
+      <div style="font-size:11px;color:var(--text3);padding:4px 2px">No accounts connected</div>
+    </div>
+    <div class="autosave-bar" id="autosave-bar">
+      <div class="autosave-dot"></div>
+      <span>Auto-saved</span>
+      <span class="autosave-time" id="autosave-time"></span>
+    </div>
+    <button class="add-acc-btn" onclick="addGoogleAccount()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Google Account
+    </button>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main">
+
+<!-- ════ PUBLISH PANEL ════ -->
+<div class="panel active" id="panel-publish">
+  <div class="page-header">
+    <div class="page-title">Auto Publish</div>
+    <div class="page-sub">Paste a news URL → AI rewrites it → 1-click publish to Blogspot</div>
+  </div>
+
+  <!-- STEP 1: URL -->
+  <div class="card">
+    <div class="card-title">Step 1 — News Article URL</div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="field">
+          <label>Article URL</label>
+          <div class="url-wrap">
+            <input type="url" id="news-url" placeholder="https://coindesk.com/article... or any news site">
+            <div class="url-actions">
+              <button class="btn btn-primary btn-sm" onclick="fetchAndRewrite()" id="rewrite-btn">
+                ⚡ Rewrite
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-wrap" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="toast" id="fetch-toast"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;min-height:20px">
+          <span class="draft-badge" id="draft-badge" style="display:none"><span class="draft-badge-dot"></span>Draft saved in this device</span>
+          <button class="btn btn-ghost btn-sm" id="clear-draft-btn" onclick="clearDraft()" style="display:none;font-size:10px;color:var(--danger);border-color:rgba(239,68,68,0.3);padding:3px 10px">✕ Clear Draft</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Content -->
+  <div class="card" id="content-card" style="display:none">
+    <div class="card-title">Step 2 — Rewritten Content</div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="field">
+          <label>Post Title</label>
+          <input type="text" id="post-title" placeholder="Auto-filled after rewrite...">
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Tags (comma separated)</label>
+            <input type="text" id="post-tags" placeholder="crypto, news, binance">
+          </div>
+          <div>
+            <label>Label / Category</label>
+            <select id="post-label">
+              <option value="">— None —</option>
+              <option>Crypto</option><option>News</option><option>Finance</option>
+              <option>Binance</option><option>Bitcoin</option><option>Technology</option>
+              <option>Education</option><option>Business</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Post Content (editable)</label>
+          <textarea id="post-content" style="min-height:200px" placeholder="Rewritten article appears here..."></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm" onclick="rewriteAgain()">🔄 Rewrite Again</button>
+          <button class="btn btn-ghost btn-sm" onclick="copyContent()">📋 Copy Content</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2.5: Facebook Policy Check -->
+  <div class="card" id="fb-check-card" style="display:none">
+    <div class="card-title" id="fb-card-title">Step 2.5 — Facebook Policy Check</div>
+    <div class="step-row">
+      <div class="step-num">✦</div>
+      <div class="step-content">
+        <div id="fb-check-content">
+          <div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">
+            <span class="spin" style="border-top-color:var(--accent)"></span>&nbsp; Analyzing for Facebook Community Standards compliance...
+          </div>
+        </div>
+        <div class="btn-group" style="margin-top:12px">
+          <button class="btn btn-ghost btn-sm" onclick="checkFacebookPolicy()">🔄 Re-check</button>
+          <button class="btn btn-ghost btn-sm" id="fb-fix-btn" onclick="fixForFacebook()" style="display:none">🛡 Auto-Fix for Facebook</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: Thumbnails -->
+  <div class="card" id="thumb-card" style="display:none">
+    <div class="card-title">Step 3 — Auto-Generated Thumbnails</div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="thumb-grid">
+          <div class="thumb-wrap">
+            <div class="thumb-label">
+              <span>Blog Thumbnail — 1280×720</span>
+              <button class="btn btn-ghost btn-sm" onclick="downloadCanvas('blog-canvas','blog-thumbnail.png')" style="padding:3px 8px;font-size:10px">↓ PNG</button>
+            </div>
+            <canvas id="blog-canvas" width="1280" height="720"></canvas>
+          </div>
+          <div class="thumb-wrap">
+            <div class="thumb-label">
+              <span>Facebook OG — 1200×630</span>
+              <button class="btn btn-ghost btn-sm" onclick="downloadCanvas('fb-canvas','facebook-og.png')" style="padding:3px 8px;font-size:10px">↓ PNG</button>
+            </div>
+            <canvas id="fb-canvas" width="1200" height="630"></canvas>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div>
+            <label style="margin-bottom:6px">Thumbnail theme</label>
+            <div class="theme-row" id="theme-row">
+              <div class="theme-dot active" data-theme="cyber" style="background:#0d1219;border:1px solid #00c8ff" onclick="setTheme('cyber',this)" title="Cyber Dark"></div>
+              <div class="theme-dot" data-theme="royal" style="background:#0a0a2e" onclick="setTheme('royal',this)" title="Royal Blue"></div>
+              <div class="theme-dot" data-theme="forest" style="background:#0a1f0f" onclick="setTheme('forest',this)" title="Forest"></div>
+              <div class="theme-dot" data-theme="fire" style="background:#1a0500" onclick="setTheme('fire',this)" title="Fire"></div>
+              <div class="theme-dot" data-theme="gold" style="background:#1a1200" onclick="setTheme('gold',this)" title="Gold"></div>
+              <div class="theme-dot" data-theme="pro" style="background:#111" onclick="setTheme('pro',this)" title="Pro Black"></div>
+            </div>
+          </div>
+          <div style="flex:1">
+            <label style="margin-bottom:6px">Logo / Channel name</label>
+            <input type="text" id="thumb-logo" value="" placeholder="Your Blog Name" style="font-size:12px" oninput="refreshThumbs()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="refreshThumbs()" style="margin-top:14px">🔄 Refresh</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: Publish -->
+  <div class="card" id="publish-card" style="display:none">
+    <div class="card-title">Step 4 — Publish to Blogspot</div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="field-row">
+          <div>
+            <label>Your Blog</label>
+            <select id="blog-select">
+              <option value="">— Connect Google first —</option>
+            </select>
+          </div>
+          <div>
+            <label>Publish as</label>
+            <select id="pub-mode">
+              <option value="live">Published (live)</option>
+              <option value="draft">Draft (review first)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-green" onclick="publishPost()" id="publish-btn">
+            🚀 Publish to Blogspot
+          </button>
+          <button class="btn btn-ghost" onclick="publishPost(true)" id="draft-btn">
+            💾 Save as Draft
+          </button>
+        </div>
+        <div class="toast" id="publish-toast"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ THUMBNAIL PANEL ════ -->
+<div class="panel" id="panel-thumbnail">
+  <div class="page-header">
+    <div class="page-title">Thumbnail Generator</div>
+    <div class="page-sub">Create custom blog + Facebook OG images</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Customize</div>
+    <div class="field-row">
+      <div>
+        <label>Headline</label>
+        <input type="text" id="t2-headline" placeholder="Your article title..." oninput="refreshCustomThumbs()">
+      </div>
+      <div>
+        <label>Sub-text / Date</label>
+        <input type="text" id="t2-sub" placeholder="Breaking news · Today" oninput="refreshCustomThumbs()">
+      </div>
+    </div>
+    <div class="field-row">
+      <div>
+        <label>Logo text</label>
+        <input type="text" id="t2-logo" placeholder="CryptoKhlab" oninput="refreshCustomThumbs()">
+      </div>
+      <div>
+        <label>Theme</label>
+        <select id="t2-theme" onchange="refreshCustomThumbs()">
+          <option value="cyber">Cyber Dark</option>
+          <option value="royal">Royal Blue</option>
+          <option value="forest">Forest Green</option>
+          <option value="fire">Fire Red</option>
+          <option value="gold">Gold</option>
+          <option value="pro">Pro Black</option>
+        </select>
+      </div>
+    </div>
+    <div class="thumb-grid">
+      <div class="thumb-wrap">
+        <div class="thumb-label">
+          <span>Blog — 1280×720</span>
+          <button class="btn btn-ghost btn-sm" onclick="downloadCanvas('t2-blog','custom-blog-thumb.png')" style="padding:3px 8px;font-size:10px">↓ PNG</button>
+        </div>
+        <canvas id="t2-blog" width="1280" height="720"></canvas>
+      </div>
+      <div class="thumb-wrap">
+        <div class="thumb-label">
+          <span>Facebook OG — 1200×630</span>
+          <button class="btn btn-ghost btn-sm" onclick="downloadCanvas('t2-fb','custom-fb-og.png')" style="padding:3px 8px;font-size:10px">↓ PNG</button>
+        </div>
+        <canvas id="t2-fb" width="1200" height="630"></canvas>
+      </div>
+    </div>
+    <div class="btn-group" style="margin-top:8px">
+      <button class="btn btn-primary btn-sm" onclick="downloadCanvas('t2-blog','blog-thumbnail.png')">↓ Download Blog PNG</button>
+      <button class="btn btn-primary btn-sm" onclick="downloadCanvas('t2-fb','facebook-og.png')">↓ Download Facebook PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ HISTORY PANEL ════ -->
+<div class="panel" id="panel-history">
+  <div class="page-header">
+    <div class="page-title">Publish History</div>
+    <div class="page-sub">All posts published through this dashboard</div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-total" style="color:var(--accent)">0</div>
+      <div class="stat-lbl">Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-pub" style="color:var(--success)">0</div>
+      <div class="stat-lbl">Published</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-draft" style="color:var(--warn)">0</div>
+      <div class="stat-lbl">Drafts</div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:0">Recent Posts</div>
+      <button class="btn btn-danger btn-sm" onclick="clearHistory()">🗑 Clear All</button>
+    </div>
+    <div id="history-list">
+      <div style="text-align:center;color:var(--text3);font-size:13px;padding:24px">No posts yet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SETTINGS PANEL ════ -->
+<div class="panel" id="panel-settings">
+  <div class="page-header">
+    <div class="page-title">Settings</div>
+    <div class="page-sub">Configure API keys, language, and publish preferences</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">API Keys</div>
+    <div class="notice">
+      <strong>Security:</strong> Keys are saved in your browser's localStorage only. They never leave your computer.
+    </div>
+    <div class="field">
+      <label>Anthropic API Key</label>
+      <input type="password" id="s-anthropic-key" placeholder="sk-ant-api03-...">
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Get from <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--accent)">console.anthropic.com</a></div>
+    </div>
+    <div class="field">
+      <label>Google OAuth Client ID</label>
+      <input type="text" id="s-client-id" placeholder="123456789-abc.apps.googleusercontent.com">
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">
+        Create at <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:var(--accent)">Google Cloud Console</a> →
+        Enable Blogger API v3 → Create OAuth 2.0 Client ID (Web) → Add <code style="color:var(--accent2)">file://</code> or your local URL to Authorized Origins.
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveApiKeys()">💾 Save Keys</button>
+    <div class="toast" id="keys-toast" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">AI Rewrite Settings</div>
+    <div class="field-row">
+      <div>
+        <label>Output Language</label>
+        <select id="s-lang">
+          <option value="Khmer">Khmer (ភាសាខ្មែរ)</option>
+          <option value="English">English</option>
+          <option value="Thai">Thai (ภาษาไทย)</option>
+          <option value="Vietnamese">Vietnamese</option>
+          <option value="Indonesian">Indonesian</option>
+          <option value="Chinese Simplified">Chinese (Simplified)</option>
+        </select>
+      </div>
+      <div>
+        <label>Writing Tone</label>
+        <select id="s-tone">
+          <option value="professional news reporter">Professional News</option>
+          <option value="crypto enthusiast blogger">Crypto Enthusiast</option>
+          <option value="casual conversational">Casual Blog</option>
+          <option value="educational explainer">Educational</option>
+          <option value="viral social media">Viral / Social</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div>
+        <label>Article Length</label>
+        <select id="s-length">
+          <option value="short (300-400 words)">Short — 300-400 words</option>
+          <option value="medium (500-700 words)" selected>Medium — 500-700 words</option>
+          <option value="long (900-1200 words)">Long — 900-1200 words</option>
+        </select>
+      </div>
+      <div>
+        <label>AI Model</label>
+        <select id="s-model">
+          <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (Fast)</option>
+          <option value="claude-opus-4-7">Claude Opus 4.7 (Best)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Custom Instructions (always added to every prompt)</label>
+      <textarea id="s-custom" placeholder="e.g. Always mention my Binance affiliate link: https://... at the end. Always promote my YouTube channel @hoeurmhengloy9." style="min-height:70px"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="saveAiSettings()">💾 Save Settings</button>
+    <div class="toast" id="ai-settings-toast" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Publish Preferences</div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Auto-generate thumbnails</div>
+        <div class="setting-desc">Automatically create blog + Facebook thumbnails after rewrite</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="s-auto-thumb" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Add source attribution</div>
+        <div class="setting-desc">Append "Source: [original URL]" at end of post</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="s-source" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Save publish history</div>
+        <div class="setting-desc">Track all posts in local history log</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="s-history" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Default blog logo</div>
+        <div class="setting-desc">Logo text shown on all thumbnails</div>
+      </div>
+      <input type="text" id="s-logo" placeholder="CryptoKhlab" style="width:160px;font-size:12px">
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn btn-primary" onclick="savePublishPrefs()">💾 Save Preferences</button>
+      <div class="toast" id="publish-prefs-toast" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Data & Memory</div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Working Draft</div>
+        <div class="setting-desc" id="draft-status-desc">Your current article, title, content and URL are auto-saved on this device.</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="clearDraft()" style="color:var(--danger);border-color:rgba(239,68,68,0.3);white-space:nowrap">✕ Clear Draft</button>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">Publish History</div>
+        <div class="setting-desc">All posts published from this dashboard, stored on this device.</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="clearHistory()" style="color:var(--danger);border-color:rgba(239,68,68,0.3);white-space:nowrap">🗑 Clear History</button>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-name">All Saved Data</div>
+        <div class="setting-desc">Erase everything: draft, history, settings, accounts from this browser.</div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllData()">⚠ Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SETUP GUIDE PANEL ════ -->
+<div class="panel" id="panel-setup">
+  <div class="page-header">
+    <div class="page-title">Setup Guide</div>
+    <div class="page-sub">Each member does this once — takes about 10 minutes</div>
+  </div>
+
+  <!-- Your URL box -->
+  <div class="card" style="background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(14,165,233,0.04));border:1.5px solid rgba(124,58,237,0.18)">
+    <div class="card-title" style="margin-bottom:10px">Your Dashboard URL</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:8px">Share this link with your community members. They open it in Chrome to use the tool.</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <code id="current-url-display" style="flex:1;background:var(--bg3);padding:9px 14px;border-radius:8px;font-size:12px;font-family:var(--mono);color:var(--accent);border:1px solid var(--border2);word-break:break-all"></code>
+      <button class="btn btn-ghost btn-sm" onclick="copySetupUrl()">Copy</button>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--text3)">
+      Each member also needs to add this URL to their own Google Cloud Console (Step B below).
+    </div>
+  </div>
+
+  <!-- Step A -->
+  <div class="card">
+    <div class="card-title">Step A — Get Your Anthropic API Key</div>
+    <div class="notice" style="margin-bottom:12px">Each member gets their own key. You pay only for your own usage (~$0.003 per article rewrite).</div>
+    <ol style="padding-left:18px;line-height:2.2;font-size:13px;color:var(--text2)">
+      <li>Go to <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent)">console.anthropic.com</a> → Sign up free</li>
+      <li>Go to <strong style="color:var(--text)">Settings → API Keys → Create Key</strong></li>
+      <li>Copy the key — it starts with <code style="color:var(--accent2);background:var(--bg3);padding:1px 6px;border-radius:4px">sk-ant-</code></li>
+      <li>In this dashboard → <strong style="color:var(--text)">Settings → API Keys</strong> → paste it → Save</li>
+    </ol>
+  </div>
+
+  <!-- Step B -->
+  <div class="card">
+    <div class="card-title">Step B — Create Your Own Google OAuth Client ID</div>
+    <div class="notice" style="margin-bottom:12px;background:rgba(245,158,11,0.07);border-color:rgba(245,158,11,0.2);color:#92400e">
+      <strong>Important:</strong> Every member must create their own Google Cloud project and Client ID. Do NOT share one Client ID among all members — Google limits each app to 100 test users. Creating your own is free and takes 5 minutes.
+    </div>
+    <ol style="padding-left:18px;line-height:2.2;font-size:13px;color:var(--text2)">
+      <li>Go to <a href="https://console.cloud.google.com" target="_blank" style="color:var(--accent)">console.cloud.google.com</a> → Sign in with your Google account</li>
+      <li>Click <strong style="color:var(--text)">Select a project → New Project</strong> → name it anything (e.g. "My Blogger Tool") → Create</li>
+      <li>Go to <strong style="color:var(--text)">APIs &amp; Services → Library</strong> → search <strong style="color:var(--text)">Blogger API v3</strong> → click it → Enable</li>
+      <li>Go to <strong style="color:var(--text)">APIs &amp; Services → OAuth consent screen</strong>
+        <ul style="margin-top:4px;margin-left:16px;line-height:2">
+          <li>User type: <strong style="color:var(--text)">External</strong> → Create</li>
+          <li>App name: anything (e.g. "My Blogger Tool")</li>
+          <li>User support email: your email</li>
+          <li>Click <strong style="color:var(--text)">Save and Continue</strong> through all steps</li>
+          <li>On the <strong style="color:var(--text)">Test Users</strong> step → click <strong style="color:var(--text)">+ Add Users</strong> → add your own Gmail address → Save</li>
+        </ul>
+      </li>
+      <li>Go to <strong style="color:var(--text)">APIs &amp; Services → Credentials → + Create Credentials → OAuth 2.0 Client ID</strong></li>
+      <li>Application type: <strong style="color:var(--text)">Web application</strong></li>
+      <li>Under <strong style="color:var(--text)">Authorized JavaScript origins</strong> → click Add URI → paste:
+        <div style="margin:6px 0"><code id="setup-origin-display" style="background:var(--bg3);padding:5px 12px;border-radius:6px;font-size:12px;font-family:var(--mono);color:var(--accent2);border:1px solid var(--border);display:block;word-break:break-all"></code></div>
+      </li>
+      <li>Under <strong style="color:var(--text)">Authorized redirect URIs</strong> → click Add URI → paste:
+        <div style="margin:6px 0"><code id="setup-redirect-display" style="background:var(--bg3);padding:5px 12px;border-radius:6px;font-size:12px;font-family:var(--mono);color:var(--accent2);border:1px solid var(--border);display:block;word-break:break-all"></code></div>
+      </li>
+      <li>Click <strong style="color:var(--text)">Create</strong> → Copy the <strong style="color:var(--text)">Client ID</strong> (ends with <code style="color:var(--accent2);background:var(--bg3);padding:1px 6px;border-radius:4px">.apps.googleusercontent.com</code>)</li>
+      <li>In this dashboard → <strong style="color:var(--text)">Settings → API Keys</strong> → paste the Client ID → Save</li>
+    </ol>
+  </div>
+
+  <!-- Step C -->
+  <div class="card">
+    <div class="card-title">Step C — Connect Your Google Account &amp; Start Publishing</div>
+    <ol style="padding-left:18px;line-height:2.2;font-size:13px;color:var(--text2)">
+      <li>Open the dashboard URL above in <strong style="color:var(--text)">Google Chrome</strong> (not Firefox/Edge)</li>
+      <li>Go to <strong style="color:var(--text)">Settings → API Keys</strong> → enter both keys → Save</li>
+      <li>Click <strong style="color:var(--text)">Add Google Account</strong> in the sidebar → a Google login popup appears → log in with your Google account</li>
+      <li>Your blogs will appear in the <strong style="color:var(--text)">Your Blog</strong> dropdown</li>
+      <li>Go to <strong style="color:var(--text)">Publish</strong> → paste any news URL → click <strong style="color:var(--text)">⚡ Rewrite</strong></li>
+      <li>Review the AI-rewritten article → check Facebook policy score → click <strong style="color:var(--text)">🚀 Publish!</strong></li>
+    </ol>
+    <div class="notice" style="margin-top:12px">
+      💡 <strong>Allow popups:</strong> When you first click "Add Google Account", Chrome may block the popup. Click the popup-blocked icon in the address bar → select "Always allow popups from this site" → try again.
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card">
+    <div class="card-title">Common Questions</div>
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:13px">
+      <div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:3px">Can other members see my blog or articles?</div>
+        <div style="color:var(--text2)">No. Everything (API keys, history, drafts) is stored only in your own browser. No data is shared between users.</div>
+      </div>
+      <div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:3px">Do I need to set up Google Cloud every time?</div>
+        <div style="color:var(--text2)">No. You do it once. After that, just click "Add Google Account" whenever your session expires (tokens last ~1 hour).</div>
+      </div>
+      <div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:3px">Why does my account show "reconnect" after closing the browser?</div>
+        <div style="color:var(--text2)">Google access tokens expire for security. Click "Add Google Account" again — your saved metadata stays, you just re-authenticate in ~10 seconds.</div>
+      </div>
+      <div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:3px">The Google login says "This app is not verified" — is it safe?</div>
+        <div style="color:var(--text2)">Yes. This appears because your Google Cloud project is in "Testing" mode. Click <strong style="color:var(--text)">Advanced → Go to [app name] (unsafe)</strong> to proceed. It is safe — it is your own project accessing your own Blogger.</div>
+      </div>
+      <div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:3px">How much does Anthropic API cost?</div>
+        <div style="color:var(--text2)">Claude Sonnet 4.6: ~$0.003 per rewrite. 1,000 articles ≈ $3 USD. Billed per your own key.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main><!-- end .main -->
+</div><!-- end .shell -->
+
+<script>
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let G = {
+  accounts: [],          // [{ id, email, name, color, token, blogs:[] }]
+  activeAccountId: null,
+  history: [],
+  currentTitle: '',
+  currentContent: '',
+  currentTheme: 'cyber',
+  currentSummary: '',
+};
+const ACC_COLORS = ['#8b5cf6','#06b6d4','#10b981','#f59e0b','#f43f5e','#6366f1','#ec4899'];
+
+// ══════════════════════════════════════════
+// THEMES
+// ══════════════════════════════════════════
+const THEMES = {
+  cyber:  {bg:'#080c12', bg2:'#0d1821', accent:'#00c8ff', accent2:'#00ff9d', text:'#e8edf5', sub:'#4a6080', bar:'#0d1821', line:'#00c8ff'},
+  royal:  {bg:'#07082a', bg2:'#0a0d35', accent:'#6c8fff', accent2:'#a78bff', text:'#e8edf5', sub:'#3a4070', bar:'#0a0d35', line:'#6c8fff'},
+  forest: {bg:'#060f0a', bg2:'#091408', accent:'#00e676', accent2:'#69f0ae', text:'#e8edf5', sub:'#2a4030', bar:'#091408', line:'#00e676'},
+  fire:   {bg:'#0f0500', bg2:'#190800', accent:'#ff6b35', accent2:'#ffb830', text:'#fffaf0', sub:'#5a2810', bar:'#190800', line:'#ff6b35'},
+  gold:   {bg:'#0a0800', bg2:'#120f00', accent:'#ffd700', accent2:'#ffb830', text:'#fff8e0', sub:'#4a3a00', bar:'#120f00', line:'#ffd700'},
+  pro:    {bg:'#050505', bg2:'#0a0a0a', accent:'#ffffff', accent2:'#aaaaaa', text:'#ffffff', sub:'#404040', bar:'#0a0a0a', line:'#888888'},
+};
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+window.addEventListener('load', () => {
+  // ── OAuth popup callback detection ──────────────────────────────
+  // When Google redirects the popup back to this URL with #access_token,
+  // the popup window runs this same load handler. We must detect that
+  // and hand the token to the parent window, then close immediately.
+  const hash = window.location.hash;
+  if (hash && hash.includes('access_token')) {
+    const params = new URLSearchParams(hash.substring(1));
+    const token = params.get('access_token');
+    if (token) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (window.opener && typeof window.opener.addAccountWithToken === 'function') {
+        // We are the OAuth popup — pass token to parent and close
+        window.opener.addAccountWithToken(token);
+        window.close();
+        return; // Do NOT initialize the full app in the popup
+      }
+      // No opener (e.g. redirect flow, not popup) — handle here
+      initApp();
+      addAccountWithToken(token);
+      return;
+    }
+  }
+  initApp();
+});
+
+function initApp() {
+  loadAllSettings();
+  G.history = JSON.parse(localStorage.getItem('pub_history') || '[]');
+  loadSavedAccounts();
+  loadDraft();
+  loadSession();
+  populateSetupGuideUrls();
+  drawPlaceholderThumbs();
+  drawCustomThumbs();
+
+  // Attach auto-save listeners to all working fields
+  ['news-url','post-title','post-content','post-tags'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', scheduleDraftSave);
+  });
+  ['post-label','pub-mode'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', scheduleDraftSave);
+  });
+  document.getElementById('blog-select')?.addEventListener('change', saveSession);
+}
+
+function populateSetupGuideUrls() {
+  const origin      = window.location.origin;
+  const redirectUri = getRedirectUri();
+  const fullUrl     = redirectUri;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('current-url-display',   fullUrl);
+  set('setup-origin-display',  origin);
+  set('setup-redirect-display', redirectUri);
+}
+
+function copySetupUrl() {
+  const url = getRedirectUri();
+  navigator.clipboard.writeText(url)
+    .then(() => showToast('fetch-toast', '✓ URL copied to clipboard', 'success'))
+    .catch(() => { prompt('Copy this URL:', url); });
+}
+
+// ══════════════════════════════════════════
+// AUTO-SAVE SYSTEM
+// ══════════════════════════════════════════
+const DRAFT_KEY    = 'pub_draft';
+const SESSION_KEY  = 'pub_session';
+let _draftTimer    = null;
+
+function scheduleDraftSave() {
+  if (_draftTimer) clearTimeout(_draftTimer);
+  _draftTimer = setTimeout(saveDraft, 800);
+}
+
+function saveDraft() {
+  const draft = {
+    url:          document.getElementById('news-url')?.value     || '',
+    title:        document.getElementById('post-title')?.value   || '',
+    content:      document.getElementById('post-content')?.value || '',
+    tags:         document.getElementById('post-tags')?.value    || '',
+    label:        document.getElementById('post-label')?.value   || '',
+    pubMode:      document.getElementById('pub-mode')?.value     || 'live',
+    currentTitle:   G.currentTitle,
+    currentContent: G.currentContent,
+    currentTheme:   G.currentTheme,
+    currentSummary: G.currentSummary,
+    cardsVisible: document.getElementById('content-card')?.style.display !== 'none',
+    fbVisible:    document.getElementById('fb-check-card')?.style.display !== 'none',
+    fbHtml:       document.getElementById('fb-check-content')?.innerHTML || '',
+    fbFixVisible: document.getElementById('fb-fix-btn')?.style.display !== 'none',
+    savedAt:      Date.now(),
+  };
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch(_) {}
+  saveSession();
+  showAutoSaveIndicator();
+}
+
+function saveSession() {
+  const sess = {
+    activePanel: document.querySelector('.panel.active')?.id?.replace('panel-','') || 'publish',
+    selectedBlog: document.getElementById('blog-select')?.value || '',
+    thumbLogo:   document.getElementById('thumb-logo')?.value  || '',
+    t2Headline:  document.getElementById('t2-headline')?.value || '',
+    t2Sub:       document.getElementById('t2-sub')?.value      || '',
+    t2Logo:      document.getElementById('t2-logo')?.value     || '',
+    t2Theme:     document.getElementById('t2-theme')?.value    || 'cyber',
+  };
+  try {
+    try {
+      sess.blogCanvas = document.getElementById('blog-canvas')?.toDataURL() || '';
+      sess.fbCanvas   = document.getElementById('fb-canvas')?.toDataURL()   || '';
+    } catch(_) {}
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+  } catch(_) {
+    // quota exceeded — save without canvas data
+    try {
+      delete sess.blogCanvas; delete sess.fbCanvas;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    } catch(__) {}
+  }
+}
+
+function loadDraft() {
+  const raw = localStorage.getItem(DRAFT_KEY);
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    const el = id => document.getElementById(id);
+    if (d.url)     el('news-url').value     = d.url;
+    if (d.title)   el('post-title').value   = d.title;
+    if (d.content) el('post-content').value = d.content;
+    if (d.tags)    el('post-tags').value    = d.tags;
+    if (d.label)   el('post-label').value   = d.label;
+    if (d.pubMode) el('pub-mode').value     = d.pubMode;
+    G.currentTitle   = d.currentTitle   || '';
+    G.currentContent = d.currentContent || '';
+    G.currentTheme   = d.currentTheme   || 'cyber';
+    G.currentSummary = d.currentSummary || '';
+    if (d.cardsVisible) {
+      ['content-card','thumb-card','publish-card'].forEach(id => { if (el(id)) el(id).style.display = 'block'; });
+    }
+    if (d.fbVisible) {
+      if (el('fb-check-card')) el('fb-check-card').style.display = 'block';
+      if (d.fbHtml)            el('fb-check-content').innerHTML  = d.fbHtml;
+      if (d.fbFixVisible && el('fb-fix-btn')) el('fb-fix-btn').style.display = '';
+    }
+    updateDraftBadge(d);
+  } catch(_) {}
+}
+
+function loadSession() {
+  const raw = localStorage.getItem(SESSION_KEY);
+  if (!raw) return;
+  try {
+    const s = JSON.parse(raw);
+    const el = id => document.getElementById(id);
+    if (s.thumbLogo)  el('thumb-logo').value  = s.thumbLogo;
+    if (s.t2Headline) el('t2-headline').value = s.t2Headline;
+    if (s.t2Sub)      el('t2-sub').value      = s.t2Sub;
+    if (s.t2Logo)     el('t2-logo').value     = s.t2Logo;
+    if (s.t2Theme)    el('t2-theme').value    = s.t2Theme;
+    // Restore canvas images
+    ['blog-canvas','fb-canvas'].forEach((cid, i) => {
+      const src = i === 0 ? s.blogCanvas : s.fbCanvas;
+      if (src && src.length > 100) {
+        const img = new Image();
+        img.onload = () => { const c = el(cid); if (c) c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); };
+        img.src = src;
+      }
+    });
+    // Remember selected blog — restore after accounts connect
+    if (s.selectedBlog) G._pendingBlogSelect = s.selectedBlog;
+    // Restore active panel (defer so DOM is fully ready)
+    if (s.activePanel && s.activePanel !== 'publish') {
+      setTimeout(() => {
+        const navEl = document.querySelector(`.nav-item[onclick*="'${s.activePanel}'"]`);
+        if (navEl) showPanel(s.activePanel, navEl);
+      }, 60);
+    }
+  } catch(_) {}
+}
+
+function updateDraftBadge(draft) {
+  const badge   = document.getElementById('draft-badge');
+  const clearBtn = document.getElementById('clear-draft-btn');
+  const desc    = document.getElementById('draft-status-desc');
+  const hasDraft = draft && (draft.title || draft.content || draft.url);
+  if (badge)   badge.style.display   = hasDraft ? '' : 'none';
+  if (clearBtn) clearBtn.style.display = hasDraft ? '' : 'none';
+  if (desc && draft?.savedAt) {
+    const d = new Date(draft.savedAt);
+    const fmt = d.toLocaleString();
+    desc.textContent = `Last auto-saved: ${fmt} — stored on this device only.`;
+  }
+}
+
+function showAutoSaveIndicator() {
+  const bar = document.getElementById('autosave-bar');
+  if (!bar) return;
+  const t = document.getElementById('autosave-time');
+  if (t) {
+    const n = new Date();
+    t.textContent = n.getHours().toString().padStart(2,'0') + ':' +
+                    n.getMinutes().toString().padStart(2,'0') + ':' +
+                    n.getSeconds().toString().padStart(2,'0');
+  }
+  bar.classList.add('show');
+  clearTimeout(bar._ht);
+  bar._ht = setTimeout(() => bar.classList.remove('show'), 3500);
+  // Refresh draft badge
+  try { updateDraftBadge(JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null')); } catch(_) {}
+}
+
+function clearDraft() {
+  const hasDraft = localStorage.getItem(DRAFT_KEY);
+  if (!hasDraft) { showToast('fetch-toast','ℹ No draft saved yet','warn'); return; }
+  if (!confirm('Clear working draft? Article title, content and URL on this device will be erased.')) return;
+  localStorage.removeItem(DRAFT_KEY);
+  localStorage.removeItem(SESSION_KEY);
+  const el = id => document.getElementById(id);
+  el('news-url').value = '';
+  el('post-title').value = '';
+  el('post-content').value = '';
+  el('post-tags').value = '';
+  el('post-label').value = '';
+  G.currentTitle = ''; G.currentContent = ''; G.currentSummary = '';
+  ['content-card','fb-check-card','thumb-card','publish-card'].forEach(id => {
+    const e = el(id); if (e) e.style.display = 'none';
+  });
+  updateDraftBadge(null);
+  showToast('fetch-toast','✓ Draft cleared — ready for a new article','success');
+}
+
+function clearAllData() {
+  if (!confirm('Reset EVERYTHING? This will delete all settings, API keys, accounts, history and draft from this browser. This cannot be undone.')) return;
+  localStorage.clear();
+  location.reload();
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function showPanel(name, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  el.classList.add('active');
+  if (name === 'history') renderHistory();
+  saveSession();
+}
+
+// ══════════════════════════════════════════
+// SETTINGS LOAD / SAVE
+// ══════════════════════════════════════════
+function loadAllSettings() {
+  const s = JSON.parse(localStorage.getItem('pub_settings') || '{}');
+  if (s.anthropicKey) document.getElementById('s-anthropic-key').value = s.anthropicKey;
+  if (s.clientId) document.getElementById('s-client-id').value = s.clientId;
+  if (s.lang) document.getElementById('s-lang').value = s.lang;
+  if (s.tone) document.getElementById('s-tone').value = s.tone;
+  if (s.length) document.getElementById('s-length').value = s.length;
+  if (s.model) document.getElementById('s-model').value = s.model;
+  if (s.custom) document.getElementById('s-custom').value = s.custom;
+  if (s.logo) {
+    document.getElementById('s-logo').value = s.logo;
+    document.getElementById('thumb-logo').value = s.logo;
+  }
+  if (s.autoThumb !== undefined) document.getElementById('s-auto-thumb').checked = s.autoThumb;
+  if (s.addSource !== undefined) document.getElementById('s-source').checked = s.addSource;
+  if (s.saveHistory !== undefined) document.getElementById('s-history').checked = s.saveHistory;
+}
+
+function getSettings() {
+  return JSON.parse(localStorage.getItem('pub_settings') || '{}');
+}
+
+function saveApiKeys() {
+  const s = getSettings();
+  s.anthropicKey = document.getElementById('s-anthropic-key').value.trim();
+  s.clientId = document.getElementById('s-client-id').value.trim();
+  localStorage.setItem('pub_settings', JSON.stringify(s));
+  showToast('keys-toast', '✓ Keys saved securely in browser', 'success');
+}
+
+function saveAiSettings() {
+  const s = getSettings();
+  s.lang = document.getElementById('s-lang').value;
+  s.tone = document.getElementById('s-tone').value;
+  s.length = document.getElementById('s-length').value;
+  s.model = document.getElementById('s-model').value;
+  s.custom = document.getElementById('s-custom').value;
+  localStorage.setItem('pub_settings', JSON.stringify(s));
+  showToast('ai-settings-toast', '✓ AI settings saved', 'success');
+}
+
+function savePublishPrefs() {
+  const s = getSettings();
+  s.autoThumb = document.getElementById('s-auto-thumb').checked;
+  s.addSource = document.getElementById('s-source').checked;
+  s.saveHistory = document.getElementById('s-history').checked;
+  s.logo = document.getElementById('s-logo').value;
+  document.getElementById('thumb-logo').value = s.logo;
+  localStorage.setItem('pub_settings', JSON.stringify(s));
+  showToast('publish-prefs-toast', '✓ Preferences saved', 'success');
+}
+
+// ══════════════════════════════════════════
+// MULTI-ACCOUNT GOOGLE AUTH
+// ══════════════════════════════════════════
+function getRedirectUri() {
+  // Normalize to origin + pathname only (no query, no hash, no trailing slash variation)
+  return window.location.origin + window.location.pathname.replace(/\/+$/, '') + (window.location.pathname.endsWith('/') || !window.location.pathname.includes('.') ? '/' : '');
+}
+
+function addGoogleAccount() {
+  const s = getSettings();
+  const cid = s.clientId || document.getElementById('s-client-id').value.trim();
+  if (!cid) {
+    showGoogleSetupHelp();
+    return;
+  }
+  const redirectUri = getRedirectUri();
+  const scope = encodeURIComponent('https://www.googleapis.com/auth/blogger https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile');
+  const authUrl = 'https://accounts.google.com/o/oauth2/v2/auth'
+    + '?client_id='     + encodeURIComponent(cid)
+    + '&redirect_uri='  + encodeURIComponent(redirectUri)
+    + '&response_type=token'
+    + '&scope='         + scope
+    + '&prompt=select_account'
+    + '&include_granted_scopes=true';
+
+  const popup = window.open(authUrl, 'g_auth_' + Date.now(), 'width=500,height=640,top=80,left=200');
+
+  // Popup blocked detection
+  if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+    alert('Popup was blocked by your browser.\n\nPlease allow popups for this site:\n• Chrome: click the popup-blocked icon in the address bar → Always allow\n\nThen click "Add Google Account" again.');
+    return;
+  }
+
+  // Fallback polling (backup in case opener.addAccountWithToken was not called)
+  const timer = setInterval(() => {
+    try {
+      const h = popup.location.hash;
+      if (h && h.includes('access_token')) {
+        const p = new URLSearchParams(h.substring(1));
+        const token = p.get('access_token');
+        popup.close();
+        clearInterval(timer);
+        addAccountWithToken(token);
+      }
+    } catch(_) {}
+    if (popup && popup.closed) clearInterval(timer);
+  }, 400);
+}
+
+function showGoogleSetupHelp() {
+  const url = getRedirectUri();
+  alert(
+    'Google Client ID not set.\n\n' +
+    'Quick setup (free, ~5 minutes):\n' +
+    '1. Go to console.cloud.google.com\n' +
+    '2. Create project → Enable Blogger API v3\n' +
+    '3. Credentials → Create OAuth 2.0 Client ID\n' +
+    '   Type: Web application\n' +
+    '4. Authorized JavaScript origins:\n   ' + window.location.origin + '\n' +
+    '5. Authorized redirect URIs:\n   ' + url + '\n' +
+    '6. Copy Client ID → paste in Settings → Save\n\n' +
+    'See Setup Guide in the sidebar for full steps.'
+  );
+}
+
+async function addAccountWithToken(token) {
+  try {
+    let email = '', name = 'Account', blogs = [];
+
+    try {
+      const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } });
+      if (uRes.ok) {
+        const user = await uRes.json();
+        email = user.email || '';
+        name = user.name || email.split('@')[0] || 'Account';
+      }
+    } catch(_) {}
+
+    try {
+      const bRes = await fetch('https://www.googleapis.com/blogger/v3/users/self/blogs', { headers: { Authorization: 'Bearer ' + token } });
+      if (bRes.ok) {
+        const blogsData = await bRes.json();
+        blogs = blogsData.items || [];
+      }
+    } catch(_) {}
+
+    if (!email && !blogs.length) {
+      alert('Could not load account info — token may be invalid. Please try again.');
+      return;
+    }
+
+    // Update existing account if same email, otherwise add new
+    const existing = G.accounts.find(a => a.email === email);
+    if (existing) {
+      existing.token = token;
+      existing.blogs = blogs;
+      G.activeAccountId = existing.id;
+    } else {
+      const id = 'acc_' + Date.now();
+      const color = ACC_COLORS[G.accounts.length % ACC_COLORS.length];
+      G.accounts.push({ id, email, name, color, token, blogs });
+      G.activeAccountId = id;
+    }
+    persistAccountsMeta();
+    renderAccountPills();
+    updateBlogSelect();
+  } catch(e) {
+    alert('Could not load account info: ' + e.message);
+  }
+}
+
+function loadSavedAccounts() {
+  // Restore account metadata (tokens are session-only for security)
+  const meta = JSON.parse(localStorage.getItem('pub_accounts_meta') || '[]');
+  G.accounts = meta.map(m => ({ ...m, token: null, blogs: [] }));
+  G.activeAccountId = localStorage.getItem('pub_active_account') || null;
+  renderAccountPills();
+  updateBlogSelect();
+}
+
+function persistAccountsMeta() {
+  const meta = G.accounts.map(({ id, email, name, color }) => ({ id, email, name, color }));
+  localStorage.setItem('pub_accounts_meta', JSON.stringify(meta));
+  localStorage.setItem('pub_active_account', G.activeAccountId || '');
+}
+
+function switchAccount(id) {
+  G.activeAccountId = id;
+  persistAccountsMeta();
+  renderAccountPills();
+  updateBlogSelect();
+}
+
+function removeAccount(id, evt) {
+  evt.stopPropagation();
+  const acc = G.accounts.find(a => a.id === id);
+  if (!confirm('Disconnect "' + (acc ? acc.name || acc.email : 'this account') + '"?')) return;
+  G.accounts = G.accounts.filter(a => a.id !== id);
+  if (G.activeAccountId === id) G.activeAccountId = G.accounts[0]?.id || null;
+  persistAccountsMeta();
+  renderAccountPills();
+  updateBlogSelect();
+}
+
+function renderAccountPills() {
+  const list = document.getElementById('accounts-list');
+  if (!list) return;
+  if (!G.accounts.length) {
+    list.innerHTML = '<div style="font-size:11px;color:var(--text3);padding:4px 2px">No accounts connected</div>';
+    return;
+  }
+  list.innerHTML = G.accounts.map(a => {
+    const isActive = a.id === G.activeAccountId;
+    const hasToken = !!a.token;
+    return `<div class="account-pill${isActive ? ' active-acc' : ''}" onclick="switchAccount('${a.id}')">
+      <div class="account-avatar" style="background:${a.color}22;color:${a.color};border:1px solid ${a.color}44">
+        ${(a.name||'A').charAt(0).toUpperCase()}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="account-name-text">${escHtml(a.name||a.email.split('@')[0])}</div>
+        <div class="account-blog-ct">${hasToken ? (a.blogs.length + ' blog' + (a.blogs.length!==1?'s':'')) : '🔴 reconnect'}</div>
+      </div>
+      ${isActive ? `<div style="width:6px;height:6px;border-radius:50%;background:${a.color};box-shadow:0 0 6px ${a.color};flex-shrink:0"></div>` : ''}
+      <div class="account-x" onclick="removeAccount('${a.id}',event)" title="Disconnect">✕</div>
+    </div>`;
+  }).join('');
+}
+
+function updateBlogSelect() {
+  const sel = document.getElementById('blog-select');
+  const hasAny = G.accounts.some(a => a.token && a.blogs.length);
+  if (!hasAny) {
+    sel.innerHTML = '<option value="">— Add & connect account first —</option>';
+    return;
+  }
+  sel.innerHTML = '<option value="">— Select blog —</option>';
+  G.accounts.forEach(acc => {
+    if (!acc.token || !acc.blogs.length) return;
+    const grp = document.createElement('optgroup');
+    grp.label = '👤 ' + (acc.name || acc.email);
+    acc.blogs.forEach(b => {
+      const o = document.createElement('option');
+      o.value = b.id + '||' + acc.id;
+      o.textContent = b.name + (b.url ? ' · ' + b.url.replace('https://','').replace(/\/$/,'') : '');
+      grp.appendChild(o);
+    });
+    sel.appendChild(grp);
+  });
+  // Restore previously selected blog after accounts reload
+  if (G._pendingBlogSelect) {
+    sel.value = G._pendingBlogSelect;
+    G._pendingBlogSelect = null;
+  }
+}
+
+// ══════════════════════════════════════════
+// MAIN REWRITE FUNCTION
+// ══════════════════════════════════════════
+async function fetchAndRewrite() {
+  const url = document.getElementById('news-url').value.trim();
+  if (!url) { showToast('fetch-toast', '⚠ Please enter a news article URL', 'warn'); return; }
+
+  const s = getSettings();
+  if (!s.anthropicKey) {
+    showToast('fetch-toast', '⚠ Please enter your Anthropic API key in Settings first', 'warn');
+    return;
+  }
+
+  const btn = document.getElementById('rewrite-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Rewriting...';
+  showToast('fetch-toast', '⏳ Fetching article + rewriting with AI... this takes ~15 seconds', 'loading');
+  showProgress(true);
+  animateProgress(0, 40, 8000);
+
+  const lang = document.getElementById('s-lang').value || s.lang || 'Khmer';
+  const tone = document.getElementById('s-tone').value || s.tone || 'professional news reporter';
+  const length = document.getElementById('s-length').value || s.length || 'medium (500-700 words)';
+  const custom = document.getElementById('s-custom').value || s.custom || '';
+  const model = document.getElementById('s-model').value || s.model || 'claude-sonnet-4-6';
+  const logo = document.getElementById('thumb-logo').value || s.logo || 'My Blog';
+
+  const systemPrompt = `You are a professional blogger and SEO content writer specializing in crypto and finance content for Southeast Asian audiences. You always write in the requested language with natural fluency.`;
+
+  const userPrompt = `Please search for and read the content from this URL, then rewrite it as a professional blog post:
+
+URL: ${url}
+
+REQUIREMENTS:
+- Language: Write ENTIRELY in ${lang}
+- Tone: ${tone}
+- Length: ${length}
+- Create an engaging SEO-optimized title
+- Structure: Introduction → 2-3 main sections with subheadings → Conclusion
+- Make it 100% original — do NOT copy sentences
+- Include relevant keywords naturally
+- End with a call to action
+${custom ? '- Additional instructions: ' + custom : ''}
+
+IMPORTANT: You MUST respond with ONLY valid JSON. No markdown, no backticks, no explanation:
+{
+  "title": "Your SEO title here",
+  "content": "Full article text here with \\n\\n between paragraphs. Use ## for subheadings.",
+  "tags": "tag1, tag2, tag3, tag4, tag5",
+  "summary": "One sentence describing the article (for thumbnail)",
+  "excerpt": "2-3 sentence excerpt for meta description"
+}`;
+
+  try {
+    animateProgress(40, 80, 10000);
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': s.anthropicKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: model,
+        max_tokens: 4000,
+        system: systemPrompt,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    if (!response.ok) {
+      const errData = await response.json();
+      throw new Error(errData.error?.message || 'API error ' + response.status);
+    }
+
+    const data = await response.json();
+    let rawText = '';
+    (data.content || []).forEach(block => {
+      if (block.type === 'text') rawText += block.text;
+    });
+
+    // Clean and parse JSON
+    rawText = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    // Find first { and last }
+    const start = rawText.indexOf('{');
+    const end = rawText.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('AI did not return valid JSON. Try again.');
+    const jsonStr = rawText.substring(start, end + 1);
+    const parsed = JSON.parse(jsonStr);
+
+    G.currentTitle = parsed.title || 'Untitled Post';
+    G.currentContent = parsed.content || '';
+    G.currentSummary = parsed.summary || G.currentTitle;
+
+    // Fill form
+    document.getElementById('post-title').value = G.currentTitle;
+    document.getElementById('post-content').value = G.currentContent;
+    document.getElementById('post-tags').value = parsed.tags || '';
+
+    // Show cards
+    animateProgress(80, 100, 500);
+    showCards();
+    saveDraft();
+
+    // Auto-generate thumbnails
+    if (s.autoThumb !== false) {
+      setTimeout(() => {
+        const logoVal = document.getElementById('thumb-logo').value || logo;
+        drawAllThumbs('blog-canvas', 'fb-canvas', G.currentTitle, G.currentSummary, logoVal, G.currentTheme);
+      }, 300);
+    }
+
+    showToast('fetch-toast', `✓ Rewritten successfully in ${lang}! Review below then publish.`, 'success');
+    setTimeout(() => showProgress(false), 1000);
+    checkFacebookPolicy();
+
+  } catch(e) {
+    showToast('fetch-toast', '✗ Error: ' + e.message, 'error');
+    showProgress(false);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '⚡ Rewrite';
+  }
+}
+
+function showCards() {
+  document.getElementById('content-card').style.display = 'block';
+  document.getElementById('fb-check-card').style.display = 'block';
+  document.getElementById('thumb-card').style.display = 'block';
+  document.getElementById('publish-card').style.display = 'block';
+  document.getElementById('content-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function rewriteAgain() {
+  if (confirm('Rewrite the same article again with different wording?')) {
+    fetchAndRewrite();
+  }
+}
+
+function copyContent() {
+  const title = document.getElementById('post-title').value;
+  const content = document.getElementById('post-content').value;
+  navigator.clipboard.writeText(title + '\n\n' + content)
+    .then(() => showToast('fetch-toast', '✓ Copied to clipboard', 'success'))
+    .catch(() => showToast('fetch-toast', '✗ Copy failed', 'error'));
+}
+
+// ══════════════════════════════════════════
+// PUBLISH
+// ══════════════════════════════════════════
+async function publishPost(asDraft) {
+  const raw = document.getElementById('blog-select').value;
+  if (!raw) { showToast('publish-toast', '⚠ Please select a blog', 'warn'); return; }
+
+  // Value format: "blogId||accountId"
+  const [blogId, accountId] = raw.split('||');
+  const account = G.accounts.find(a => a.id === accountId);
+  if (!account || !account.token) {
+    showToast('publish-toast', '⚠ Account token expired — click the account in the sidebar to reconnect', 'warn');
+    return;
+  }
+  const accessToken = account.token;
+  const title = document.getElementById('post-title').value.trim();
+  const content = document.getElementById('post-content').value.trim();
+  if (!title || !content) { showToast('publish-toast', '⚠ Title and content are required', 'warn'); return; }
+
+  const tags = document.getElementById('post-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  const label = document.getElementById('post-label').value;
+  const labels = [...tags, ...(label ? [label] : [])];
+  const sourceUrl = document.getElementById('news-url').value.trim();
+  const s = getSettings();
+  const addSource = s.addSource !== false;
+  const isDraft = asDraft || document.getElementById('pub-mode').value === 'draft';
+
+  // Build HTML content for Blogger
+  const htmlContent = buildBloggerHTML(content, addSource ? sourceUrl : null);
+
+  const publishBtn = document.getElementById('publish-btn');
+  const draftBtn = document.getElementById('draft-btn');
+  publishBtn.disabled = true;
+  draftBtn.disabled = true;
+  publishBtn.innerHTML = '<span class="spin"></span> Publishing...';
+  showToast('publish-toast', isDraft ? '⏳ Saving draft...' : '⏳ Publishing to Blogspot...', 'loading');
+
+  try {
+    const endpoint = `https://www.googleapis.com/blogger/v3/blogs/${blogId}/posts${isDraft ? '?isDraft=true' : ''}`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + accessToken,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        kind: 'blogger#post',
+        blog: { id: blogId },
+        title: title,
+        content: htmlContent,
+        labels: labels
+      })
+    });
+
+    const data = await res.json();
+    if (data.id) {
+      const postUrl = data.url || '';
+      showToast('publish-toast',
+        `✓ ${isDraft ? 'Draft saved' : 'Published'} successfully!${postUrl ? ` &nbsp;<a href="${postUrl}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">→ View Post</a>` : ''}`,
+        'success', true
+      );
+      if (s.saveHistory !== false) {
+        G.history.unshift({
+          id: data.id,
+          title: title,
+          url: postUrl,
+          status: isDraft ? 'draft' : 'published',
+          date: new Date().toISOString(),
+          sourceUrl: sourceUrl,
+          blog: (account.name || account.email) + ' — ' + (document.getElementById('blog-select').options[document.getElementById('blog-select').selectedIndex].text || '')
+        });
+        localStorage.setItem('pub_history', JSON.stringify(G.history));
+      }
+    } else {
+      throw new Error(data.error?.message || JSON.stringify(data.error) || 'Unknown error from Blogger API');
+    }
+  } catch(e) {
+    showToast('publish-toast', '✗ Publish failed: ' + e.message, 'error');
+  } finally {
+    publishBtn.disabled = false;
+    draftBtn.disabled = false;
+    publishBtn.innerHTML = '🚀 Publish to Blogspot';
+  }
+}
+
+function buildBloggerHTML(content, sourceUrl) {
+  const paragraphs = content.split('\n\n').map(para => {
+    para = para.trim();
+    if (!para) return '';
+    if (para.startsWith('## ')) return `<h2 style="font-size:20px;font-weight:600;margin:24px 0 10px;color:#1a1a2e">${para.substring(3)}</h2>`;
+    if (para.startsWith('# '))  return `<h1 style="font-size:24px;font-weight:700;margin:28px 0 12px;color:#1a1a2e">${para.substring(2)}</h1>`;
+    return `<p style="margin:0 0 16px;line-height:1.8">${para}</p>`;
+  }).join('\n');
+
+  const sourceNote = sourceUrl
+    ? `<div style="margin-top:32px;padding:12px;background:#f8f9fa;border-left:4px solid #1a73e8;font-size:13px;color:#666">
+        📰 Source: <a href="${sourceUrl}" target="_blank" rel="noopener">${sourceUrl}</a>
+       </div>`
+    : '';
+
+  return `<div style="font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.8;color:#333;max-width:800px">
+${paragraphs}
+${sourceNote}
+</div>`;
+}
+
+// ══════════════════════════════════════════
+// THUMBNAIL DRAWING
+// ══════════════════════════════════════════
+function drawCanvas(canvasId, W, H, title, sub, logo, themeName) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const T = THEMES[themeName] || THEMES.cyber;
+
+  // Background
+  ctx.fillStyle = T.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = T.sub;
+  ctx.lineWidth = 0.4;
+  ctx.globalAlpha = 0.15;
+  for (let x = 0; x < W; x += W / 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += H / 9)  { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+
+  // Accent gradient bar — left
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, T.accent);
+  grad.addColorStop(1, T.accent2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W * 0.006, H);
+
+  // Top bar
+  ctx.fillStyle = T.bg2;
+  ctx.fillRect(0, 0, W, H * 0.1);
+
+  // Logo
+  ctx.fillStyle = T.accent;
+  ctx.font = `700 ${Math.round(H * 0.055)}px 'JetBrains Mono',monospace`;
+  ctx.textBaseline = 'middle';
+  ctx.fillText('⚡ ' + (logo || 'My Blog'), W * 0.025, H * 0.05);
+
+  // Date top right
+  const now = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  ctx.fillStyle = T.sub;
+  ctx.font = `400 ${Math.round(H * 0.038)}px 'JetBrains Mono',monospace`;
+  ctx.textAlign = 'right';
+  ctx.fillText(now, W * 0.975, H * 0.05);
+  ctx.textAlign = 'left';
+
+  // Accent line under topbar
+  ctx.fillStyle = T.line;
+  ctx.globalAlpha = 0.5;
+  ctx.fillRect(0, H * 0.1, W, 1);
+  ctx.globalAlpha = 1;
+
+  // Main title — wrap text
+  const titleSize = Math.round(H * (title && title.length > 60 ? 0.085 : 0.1));
+  ctx.font = `700 ${titleSize}px 'DM Sans',sans-serif`;
+  ctx.fillStyle = T.text;
+  ctx.textBaseline = 'top';
+  const maxW = W * 0.9;
+  const lines = wrapText(ctx, title || 'Your Article Title', maxW, 3);
+  const lineH = titleSize * 1.25;
+  const totalH = lines.length * lineH;
+  const startY = H * 0.5 - totalH / 2;
+  lines.forEach((line, i) => ctx.fillText(line, W * 0.04, startY + i * lineH));
+
+  // Accent bar under title
+  const afterTitle = startY + totalH + H * 0.03;
+  ctx.fillStyle = T.accent;
+  ctx.fillRect(W * 0.04, afterTitle, W * 0.06, 3);
+
+  // Sub text
+  if (sub) {
+    ctx.font = `400 ${Math.round(H * 0.048)}px 'DM Sans',sans-serif`;
+    ctx.fillStyle = T.sub;
+    const subLines = wrapText(ctx, sub, W * 0.85, 2);
+    subLines.forEach((l, i) => ctx.fillText(l, W * 0.04, afterTitle + H * 0.045 + i * (H * 0.055)));
+  }
+
+  // Bottom bar
+  ctx.fillStyle = T.bg2;
+  ctx.fillRect(0, H * 0.88, W, H * 0.12);
+
+  // Bottom accent line
+  const gBottom = ctx.createLinearGradient(0, 0, W, 0);
+  gBottom.addColorStop(0, T.accent);
+  gBottom.addColorStop(0.5, T.accent2);
+  gBottom.addColorStop(1, T.accent);
+  ctx.fillStyle = gBottom;
+  ctx.fillRect(0, H - 5, W, 5);
+
+  // Corner glow dots
+  const glowDots = [[W * 0.97, H * 0.92], [W * 0.94, H * 0.92], [W * 0.91, H * 0.92]];
+  glowDots.forEach(([x, y]) => {
+    ctx.beginPath(); ctx.arc(x, y, H * 0.018, 0, Math.PI * 2);
+    ctx.fillStyle = T.accent; ctx.globalAlpha = 0.3; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, H * 0.009, 0, Math.PI * 2);
+    ctx.globalAlpha = 1; ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  // "BLOG" tag
+  ctx.fillStyle = T.accent;
+  ctx.globalAlpha = 0.15;
+  ctx.beginPath();
+  roundRect(ctx, W * 0.04, H * 0.9, W * 0.1, H * 0.06, 4);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = T.accent;
+  ctx.font = `600 ${Math.round(H * 0.04)}px 'JetBrains Mono',monospace`;
+  ctx.textBaseline = 'middle';
+  ctx.fillText('BLOG', W * 0.04 + W * 0.05 / 2 - ctx.measureText('BLOG').width / 2, H * 0.93);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, maxW, maxLines) {
+  if (!text) return [''];
+  const words = text.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW) {
+      if (cur) lines.push(cur);
+      cur = w;
+      if (lines.length >= (maxLines - 1)) { cur = cur + '...'; break; }
+    } else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, maxLines || 3);
+}
+
+function drawAllThumbs(blogId, fbId, title, sub, logo, theme) {
+  drawCanvas(blogId, 1280, 720, title, sub, logo, theme);
+  drawCanvas(fbId,   1200, 630, title, sub, logo, theme);
+}
+
+function drawPlaceholderThumbs() {
+  const s = getSettings();
+  const logo = s.logo || 'My Blog';
+  drawAllThumbs('blog-canvas', 'fb-canvas', 'Your Article Headline Will Appear Here', 'AI-powered blog publishing', logo, 'cyber');
+}
+
+function refreshThumbs() {
+  const title = document.getElementById('post-title').value || G.currentTitle || 'Your Article Title';
+  const sub = G.currentSummary || '';
+  const logo = document.getElementById('thumb-logo').value || getSettings().logo || 'My Blog';
+  drawAllThumbs('blog-canvas', 'fb-canvas', title, sub, logo, G.currentTheme);
+}
+
+function refreshCustomThumbs() {
+  const h = document.getElementById('t2-headline').value;
+  const s = document.getElementById('t2-sub').value;
+  const l = document.getElementById('t2-logo').value || getSettings().logo || 'My Blog';
+  const t = document.getElementById('t2-theme').value || 'cyber';
+  drawAllThumbs('t2-blog', 't2-fb', h, s, l, t);
+}
+
+function drawCustomThumbs() {
+  const s = getSettings();
+  const logo = s.logo || 'My Blog';
+  document.getElementById('t2-logo').value = logo;
+  drawAllThumbs('t2-blog', 't2-fb', 'Your Custom Headline', 'Create thumbnails for any post', logo, 'cyber');
+}
+
+function setTheme(name, el) {
+  G.currentTheme = name;
+  document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  refreshThumbs();
+  scheduleDraftSave();
+}
+
+function downloadCanvas(id, filename) {
+  const cv = document.getElementById(id);
+  if (!cv) return;
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = cv.toDataURL('image/png', 1.0);
+  link.click();
+}
+
+// ══════════════════════════════════════════
+// HISTORY
+// ══════════════════════════════════════════
+function renderHistory() {
+  G.history = JSON.parse(localStorage.getItem('pub_history') || '[]');
+  const pub = G.history.filter(h => h.status === 'published').length;
+  const dr  = G.history.filter(h => h.status === 'draft').length;
+  document.getElementById('stat-total').textContent = G.history.length;
+  document.getElementById('stat-pub').textContent = pub;
+  document.getElementById('stat-draft').textContent = dr;
+
+  const list = document.getElementById('history-list');
+  if (!G.history.length) {
+    list.innerHTML = '<div style="text-align:center;color:var(--text3);font-size:13px;padding:24px">No posts yet.</div>';
+    return;
+  }
+  list.innerHTML = G.history.slice(0, 30).map(h => `
+    <div class="history-item">
+      <div style="flex:1;min-width:0">
+        <div class="history-title">${escHtml(h.title || 'Untitled')}</div>
+        <div class="history-meta">
+          ${new Date(h.date).toLocaleString()} 
+          ${h.blog ? '· ' + escHtml(h.blog) : ''}
+          ${h.sourceUrl ? '· <a href="' + escHtml(h.sourceUrl) + '" target="_blank" style="color:var(--accent)">source</a>' : ''}
+        </div>
+      </div>
+      <span class="badge ${h.status === 'published' ? 'badge-pub' : 'badge-draft'}">${h.status}</span>
+      ${h.url ? `<a href="${escHtml(h.url)}" target="_blank" style="color:var(--accent);font-size:18px;text-decoration:none;flex-shrink:0" title="View post">↗</a>` : ''}
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  if (!confirm('Clear all publish history? (Your working draft will not be affected)')) return;
+  G.history = [];
+  localStorage.removeItem('pub_history');
+  renderHistory();
+}
+
+// ══════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════
+function showToast(id, msg, type, html) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'toast show ' + type;
+  if (html) el.innerHTML = msg; else el.textContent = msg;
+  if (type === 'success') setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function showProgress(on) {
+  const w = document.getElementById('progress-wrap');
+  if (!w) return;
+  w.classList.toggle('show', on);
+  if (!on) document.getElementById('progress-bar').style.width = '0%';
+}
+
+let _progressTimer = null;
+function animateProgress(from, to, ms) {
+  const bar = document.getElementById('progress-bar');
+  if (!bar) return;
+  if (_progressTimer) { clearInterval(_progressTimer); _progressTimer = null; }
+  const step = (to - from) / (ms / 50);
+  let cur = from;
+  _progressTimer = setInterval(() => {
+    cur = Math.min(cur + step, to);
+    bar.style.width = cur + '%';
+    if (cur >= to) { clearInterval(_progressTimer); _progressTimer = null; }
+  }, 50);
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══════════════════════════════════════════
+// FACEBOOK POLICY CHECKER
+// ══════════════════════════════════════════
+async function checkFacebookPolicy() {
+  const title = document.getElementById('post-title').value.trim();
+  const content = document.getElementById('post-content').value.trim();
+  const s = getSettings();
+  if (!s.anthropicKey || !content) return;
+
+  document.getElementById('fb-check-card').style.display = 'block';
+  document.getElementById('fb-check-content').innerHTML = `
+    <div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">
+      <span class="spin" style="border-top-color:var(--accent)"></span>&nbsp; Checking every word and title against Facebook Community Standards...
+    </div>`;
+  document.getElementById('fb-fix-btn').style.display = 'none';
+  document.getElementById('fb-card-title').textContent = 'Step 2.5 — Facebook Policy Check';
+
+  const checkPrompt = `You are a strict Facebook Community Standards compliance auditor. Carefully check every word, phrase, and the title of this blog post. The link to this blog will be shared in Facebook comments/posts, so the content and OG preview must be fully compliant.
+
+TITLE: ${title}
+
+CONTENT:
+${content.substring(0, 3500)}
+
+Check every word against Facebook Community Standards:
+1. Hate speech / discrimination against any group
+2. Violence / threatening / graphic language
+3. Misinformation / false claims / fake news
+4. Clickbait / misleading / sensational title
+5. Spam patterns / excessive repetition
+6. Adult / sexually suggestive content
+7. Dangerous goods / substances / illegal activity
+8. Shocking / disturbing content
+9. Copyright / IP violations
+10. Personal privacy violations
+
+Respond ONLY with valid JSON, no markdown, no backticks:
+{
+  "overall_score": 95,
+  "overall_status": "pass",
+  "title_status": "pass",
+  "title_note": "Title is clear and accurate",
+  "content_status": "pass",
+  "content_note": "Content follows all guidelines",
+  "flagged_words": [],
+  "categories": {
+    "hate_speech": "pass",
+    "violence": "pass",
+    "misinformation": "pass",
+    "clickbait": "pass",
+    "spam": "pass",
+    "adult_content": "pass",
+    "dangerous_content": "pass",
+    "sensational": "pass",
+    "copyright": "pass",
+    "privacy": "pass"
+  },
+  "warnings": [],
+  "suggestions": [],
+  "thumbnail_note": "1200x630 OG image dimensions are correct. Thumbnail text is minimal and policy-compliant for Facebook link previews."
+}
+
+Status values: "pass" = green/safe, "warn" = yellow/review needed, "fail" = red/violation found.
+overall_score: integer 0-100. Flag every problematic word or phrase in flagged_words array.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': s.anthropicKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: s.model || 'claude-sonnet-4-6',
+        max_tokens: 1200,
+        messages: [{ role: 'user', content: checkPrompt }]
+      })
+    });
+
+    if (!resp.ok) { const e = await resp.json(); throw new Error(e.error?.message || 'API error ' + resp.status); }
+    const data = await resp.json();
+    let raw = '';
+    (data.content || []).forEach(b => { if (b.type === 'text') raw += b.text; });
+    raw = raw.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    const s1 = raw.indexOf('{'), s2 = raw.lastIndexOf('}');
+    if (s1 === -1 || s2 === -1) throw new Error('No JSON in response');
+    renderPolicyResult(JSON.parse(raw.substring(s1, s2 + 1)));
+  } catch(e) {
+    document.getElementById('fb-check-content').innerHTML =
+      `<div class="toast show error">✗ Policy check failed: ${escHtml(e.message)}</div>`;
+  }
+}
+
+function renderPolicyResult(r) {
+  const score = Math.max(0, Math.min(100, r.overall_score || 0));
+  const st = r.overall_status || 'warn';
+  const col = st === 'pass' ? 'var(--success)' : st === 'warn' ? 'var(--warn)' : 'var(--danger)';
+  const stLabel = st === 'pass' ? '✓ COMPLIANT' : st === 'warn' ? '⚠ REVIEW' : '✗ VIOLATIONS';
+
+  // SVG donut ring
+  const R = 36, CX = 44, circ = 2 * Math.PI * R;
+  const dash = (score / 100) * circ;
+  const ringHTML = `
+    <div class="fb-score-ring">
+      <svg width="88" height="88" viewBox="0 0 88 88" style="transform:rotate(-90deg)">
+        <circle cx="${CX}" cy="${CX}" r="${R}" fill="none" stroke="var(--bg4)" stroke-width="7"/>
+        <circle cx="${CX}" cy="${CX}" r="${R}" fill="none" stroke="${col}" stroke-width="7"
+          stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round"/>
+      </svg>
+      <div class="fb-score-val" style="color:${col}">${score}</div>
+    </div>
+    <div class="fb-score-lbl" style="color:${col}">${stLabel}</div>`;
+
+  const catLabels = {
+    hate_speech:'Hate Speech', violence:'Violence', misinformation:'Misinformation',
+    clickbait:'Clickbait/Title', spam:'Spam', adult_content:'Adult Content',
+    dangerous_content:'Dangerous', sensational:'Sensational', copyright:'Copyright', privacy:'Privacy'
+  };
+  const catsHTML = Object.entries(r.categories || {}).map(([k, v]) => {
+    const c = v === 'pass' ? 'var(--text2)' : v === 'warn' ? 'var(--warn)' : 'var(--danger)';
+    return `<div class="fb-cat"><div class="fb-cat-icon ${v}"></div><span style="color:${c}">${catLabels[k]||k}</span></div>`;
+  }).join('');
+
+  const titCol = r.title_status === 'pass' ? 'var(--success)' : r.title_status === 'warn' ? 'var(--warn)' : 'var(--danger)';
+  const conCol = r.content_status === 'pass' ? 'var(--success)' : r.content_status === 'warn' ? 'var(--warn)' : 'var(--danger)';
+
+  const flaggedHTML = (r.flagged_words||[]).length ? `
+    <div class="fb-flagged-wrap">
+      <div class="fb-section-lbl">⚑ Flagged Words / Phrases (${r.flagged_words.length})</div>
+      <div class="fb-flag-tags">${r.flagged_words.map(w=>`<span class="fb-flag-tag">${escHtml(w)}</span>`).join('')}</div>
+    </div>` : '';
+
+  const warnsHTML = (r.warnings||[]).length ? `
+    <div style="margin-bottom:12px">
+      <div class="fb-section-lbl">⚠ Warnings</div>
+      ${r.warnings.map(w=>`<div class="fb-warn-item"><span>⚠</span><span>${escHtml(w)}</span></div>`).join('')}
+    </div>` : '';
+
+  const sugsHTML = (r.suggestions||[]).length ? `
+    <div style="margin-bottom:14px">
+      <div class="fb-section-lbl">💡 Suggestions to Improve</div>
+      ${r.suggestions.map(s=>`<div class="fb-sug-item"><span style="color:var(--accent)">→</span><span>${escHtml(s)}</span></div>`).join('')}
+    </div>` : '';
+
+  const ogNote = r.thumbnail_note || '1200×630 OG image generated — correct Facebook link preview dimensions. Text overlay is minimal and compliant.';
+  const ogIcon = ogNote.toLowerCase().includes('warn') || ogNote.toLowerCase().includes('issue') ? '⚠' : '✓';
+  const ogCol = ogIcon === '✓' ? 'var(--success)' : 'var(--warn)';
+
+  document.getElementById('fb-check-content').innerHTML = `
+    <div class="fb-score-wrap">
+      <div style="text-align:center">${ringHTML}</div>
+      <div class="fb-summary">
+        <div class="fb-summary-title" style="color:${col}">${
+          st==='pass' ? '✓ Content is Facebook Compliant' :
+          st==='warn' ? '⚠ Minor Issues — Review Recommended' :
+                        '✗ Policy Violations Detected'
+        }</div>
+        <div class="fb-summary-sub">${
+          st==='pass' ? 'All words, title, and content meet Facebook Community Standards. Safe to share as a comment link.' :
+          st==='warn' ? 'Some items need attention before sharing on Facebook.' :
+                        'Fix the violations below before posting this link on Facebook.'
+        }</div>
+        <div class="fb-check-inline">
+          <span>Title: <strong style="color:${titCol}">${(r.title_status||'—').toUpperCase()}</strong> — ${escHtml(r.title_note||'')}</span>
+          <span>Body: <strong style="color:${conCol}">${(r.content_status||'—').toUpperCase()}</strong> — ${escHtml(r.content_note||'')}</span>
+        </div>
+      </div>
+    </div>
+    <div class="fb-section-lbl" style="margin-bottom:8px">Category breakdown</div>
+    <div class="fb-cat-grid">${catsHTML}</div>
+    ${flaggedHTML}${warnsHTML}${sugsHTML}
+    <div class="fb-og-row">
+      <div class="og-icon" style="color:${ogCol}">${ogIcon === '✓' ? '🖼' : '⚠'}</div>
+      <div>
+        <div style="font-size:11px;font-family:var(--mono);color:var(--text3);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:3px">OG Thumbnail — Facebook Link Preview</div>
+        <div style="font-size:12px;color:var(--text2)">${escHtml(ogNote)}</div>
+      </div>
+    </div>`;
+
+  // Show fix button if any issues
+  const needsFix = st !== 'pass' || (r.flagged_words||[]).length > 0;
+  document.getElementById('fb-fix-btn').style.display = needsFix ? 'inline-flex' : 'none';
+
+  // Update card title badge
+  document.getElementById('fb-card-title').innerHTML =
+    `Step 2.5 — Facebook Policy Check <span class="badge" style="background:${col}22;color:${col};border:1px solid ${col}44;margin-left:6px">${stLabel}</span>`;
+}
+
+async function fixForFacebook() {
+  const title = document.getElementById('post-title').value.trim();
+  const content = document.getElementById('post-content').value.trim();
+  const s = getSettings();
+  if (!s.anthropicKey || !content) return;
+  if (!confirm('Rewrite the content to fix Facebook policy issues? Current content will be replaced.')) return;
+
+  const btn = document.getElementById('fb-fix-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Fixing...';
+
+  const lang = document.getElementById('s-lang').value || s.lang || 'English';
+  const fixPrompt = `Rewrite this blog post to fully comply with Facebook Community Standards so it can be safely shared as a link in Facebook comments. Keep the exact same language (${lang}), facts, and information — only fix compliance issues:
+- Remove or replace any flagged/sensitive words
+- Fix clickbait or misleading title (make it clear and factual)
+- Remove sensational, shocking, or violent language
+- Ensure no false or unverified claims
+- Keep the same structure, length, and tone
+
+CURRENT TITLE: ${title}
+CURRENT CONTENT:
+${content}
+
+Respond ONLY with valid JSON, no markdown, no backticks:
+{
+  "title": "Improved compliant title",
+  "content": "Full improved content with \\n\\n between paragraphs"
+}`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': s.anthropicKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: document.getElementById('s-model').value || s.model || 'claude-sonnet-4-6',
+        max_tokens: 4000,
+        messages: [{ role: 'user', content: fixPrompt }]
+      })
+    });
+
+    if (!resp.ok) { const e = await resp.json(); throw new Error(e.error?.message || 'API error'); }
+    const data = await resp.json();
+    let raw = '';
+    (data.content || []).forEach(b => { if (b.type === 'text') raw += b.text; });
+    raw = raw.replace(/```json\s*/gi,'').replace(/```\s*/g,'').trim();
+    const s1 = raw.indexOf('{'), s2 = raw.lastIndexOf('}');
+    const parsed = JSON.parse(raw.substring(s1, s2 + 1));
+
+    document.getElementById('post-title').value = parsed.title || title;
+    document.getElementById('post-content').value = parsed.content || content;
+    G.currentTitle = parsed.title || title;
+    G.currentContent = parsed.content || content;
+    saveDraft();
+
+    refreshThumbs();
+    setTimeout(() => checkFacebookPolicy(), 600);
+  } catch(e) {
+    alert('Auto-fix failed: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🛡 Auto-Fix for Facebook';
+  }
+}
+</script>
+</body>
+</html>
